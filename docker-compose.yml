@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  telegram-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: telegram-reloj-bot
+    restart: unless-stopped
+    environment:
+      # You can set your Telegram bot token here or use a .env file
+      - TELEGRAM_BOT_TOKEN=your_bot_token_here
+      # Optional: Set proxy configuration if needed
+      - PROXY_ADDRESS=http://10.3.2.200:3128
+      - PROXY_USERNAME=your-username
+      - PROXY_PASSWORD=your-password
+    # If you want to use a .env file instead, uncomment the following line:
+    # env_file:
+    #   - .env
+    volumes:
+      # Optional: Mount logs directory if you want to persist logs
+      - ./logs:/app/logs
+    networks:
+      - bot-network
+
+networks:
+  bot-network:
+    driver: bridge 
